@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pripacy Aksesss</title>
+  <style>
+    body { 
+      background:#111; 
+      color:white; 
+      font-family:Arial; 
+      text-align:center; 
+    }
+    input {
+      width: 70%;
+      padding:10px;
+      border-radius:10px;
+      border:none;
+      margin-top:20px;
+    }
+    iframe {
+      width:100%;
+      height:90vh;
+      border:none;
+      margin-top:15px;
+      background:black;
+    }
+  </style>
+</head>
+<body>
+  <h2>Anonymous Only Portal</h2>
+  <input id="url" placeholder="Masukin link apa aja...">
+  
+  <button onclick="go()">GO</button>
+
+  <iframe id="view"></iframe>
+
+  <script>
+    function clearData(){
+      localStorage.clear();
+      sessionStorage.clear();
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+      document.cookie = "";
+    }
+
+    function go(){
+      clearData();
+      let link = document.getElementById("url").value;
+      if(!link.startsWith("http")) link = "https://" + link;
+      document.getElementById("view").src = link;
+    }
+
+    // auto wipe tiap reload
+    clearData();
+  </script>
+</body>
+</html>
